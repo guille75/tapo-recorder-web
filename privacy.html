@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Datos locales, permiso drive.file, conservación de vídeos y revocación del acceso a Google Drive en Tapo Recorder Personal.">
+  <title>Política de privacidad · Tapo Recorder Personal</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #faf9f4; color: #133831; font: 1.05rem/1.6 system-ui, sans-serif }
+    header, main, footer { width: min(1120px, 89%); margin: auto }
+    header, nav, footer, .brand { display: flex; align-items: center; gap: 1.6rem }
+    header, footer { justify-content: space-between; padding: 1.5rem 0 }
+    header { border-bottom: 1px solid #d5ded6 }
+    footer { border-top: 1px solid #d5ded6; font-size: .9rem; flex-wrap: wrap; gap: .75rem }
+    .brand { gap: .65rem; font-size: 1.2rem; font-weight: 750; letter-spacing: -.04em }
+    .lens { width: 34px; height: 34px; background: #154e40; border-radius: 11px; display: grid; place-items: center }
+    .lens::after { content: ""; border: 3px solid #c9ef9a; border-radius: 50%; width: 12px; height: 12px }
+    a { color: #14624d; text-underline-offset: .22em; font-weight: 600 }
+    header a { text-decoration: none; color: inherit }
+    nav { font-size: .92rem }
+    nav [aria-current], a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .38em }
+    a:focus-visible { outline: 3px solid #bc530d; outline-offset: 5px }
+    h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.045em }
+    h1 { font-size: clamp(2.5rem, 5.3vw, 4.65rem); font-weight: 720; letter-spacing: -.06em }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem) }
+    p, li { color: #405b53 }
+    .label { font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: #266751; margin: 0 0 1.1rem }
+    @media (max-width: 560px) {
+      header { flex-wrap: wrap; gap: 1rem; padding: 1rem 0 }
+      nav { gap: 1rem; font-size: .85rem }
+      .brand { font-size: 1.05rem }
+    }
+    main { max-width: 760px; padding: 4rem 0 }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.65rem) }
+    h2 { font-size: 1.55rem; margin-top: 2.4rem }
+    code { overflow-wrap: anywhere; font-size: .95em; color: #134d3d; background: #e6efe7; padding: .12em .26em }
+    ul { padding-left: 1.3rem }
+    li + li { margin-top: .55rem }
+    .note { border-left: 4px solid #b75c23; background: #fff0dc; padding: 1rem 1.25rem; color: #553819 }
+    section { scroll-margin-top: 2rem }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><span class="lens" aria-hidden="true"></span>Tapo Recorder Personal</a>
+    <nav aria-label="Principal">
+      <a href="./">Inicio</a>
+      <a href="privacy.html" aria-current="page">Privacidad</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p class="label">Tapo Recorder Personal · 14 de diciembre de 2026</p>
+      <h1>Política de privacidad</h1>
+      <p>Desarrollé Tapo Recorder Personal para mi uso exclusivo. Solo yo administro la aplicación y autorizo el acceso a mi cuenta de Google. Esta web es informativa. Quien la visita no puede conectar una cuenta, acceder a la cámara ni ver grabaciones desde aquí.</p>
+      <h2>Datos que se procesan en el equipo local</h2>
+      <p>El grabador utiliza la dirección y las credenciales de la cámara para recibir vídeo y avisos de movimiento o presencia de personas. Guarda vídeo sin audio, que puede incluir imágenes de personas, y utiliza las fechas y horas de los avisos para crear clips.</p>
+      <p>En el equipo se conservan los archivos de vídeo, el estado del evento activo y la cola de clips pendientes para reanudar el trabajo tras un reinicio. Los registros de funcionamiento pueden incluir nombres de archivos, horas y errores de transferencia.</p>
+      <h2>Acceso opcional a Google Drive</h2>
+      <p>Para guardar copias en Drive, autorizo a Rclone mediante OAuth 2.0. El permiso solicitado es <code>https://www.googleapis.com/auth/drive.file</code>. Permite crear, consultar, modificar y eliminar los archivos que la aplicación crea o a los que le doy acceso expresamente. No concede acceso general a todos los archivos de la cuenta.</p>
+      <p>Rclone guarda los tokens de acceso y renovación en su configuración local para realizar transferencias sin tener que iniciar sesión cada vez. Tapo Recorder Personal no solicita la contraseña de Google.</p>
+      <p>El grabador utiliza la API de Google Drive para gestionar las grabaciones.</p>
+      <ul>
+        <li>Subir los MP4 a carpetas separadas para grabaciones continuas y clips de actividad. Los nombres incluyen fechas y horas en UTC.</li>
+        <li>Consultar nombres, tamaños y sumas de comprobación MD5 para localizar vídeos y verificar las copias.</li>
+        <li>Descargar temporalmente segmentos que faltan en el equipo para reconstruir un clip. Al terminar el proceso intenta eliminar esas descargas.</li>
+        <li>Consultar el espacio libre de la cuenta cuando una subida falla por falta de capacidad y, si procede, eliminar grabaciones antiguas.</li>
+      </ul>
+      <h2>Uso y comunicación de datos</h2>
+      <p>Cuando activo Drive, el grabador transfiere los vídeos y sus metadatos a Google para almacenarlos en mi cuenta. El acceso de otras personas depende de los permisos de las carpetas en Drive. No vendo los datos ni los utilizo para publicidad, elaboración de perfiles o entrenamiento de modelos de inteligencia artificial.</p>
+      <p>El uso y la transferencia de información recibida de las API de Google se ajustan a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos sus requisitos de uso limitado.</p>
+      <section id="conservacion">
+        <h2>Conservación y borrado automático</h2>
+        <p>Sin Drive, las grabaciones permanecen en el equipo hasta que las elimine manualmente. Con Drive, el grabador elimina los clips locales tras verificar la subida y puede retirar segmentos antiguos ya verificados para respetar el límite de almacenamiento local. Protege los segmentos recientes y los necesarios para eventos pendientes.</p>
+        <p>En Drive no hay un plazo fijo de conservación. Si una subida falla por falta de espacio y se utiliza la carpeta reservada para la limpieza automática, el grabador calcula si puede liberar suficiente espacio. Primero selecciona los segmentos de grabación continua más antiguos disponibles y, si hace falta, los clips de actividad más antiguos disponibles. Excluye las grabaciones protegidas.</p>
+        <p class="note"><strong>El borrado automático en Drive es definitivo.</strong> Los archivos no pasan por la papelera.</p>
+      </section>
+      <h2>Revocación del acceso y eliminación de datos</h2>
+      <p>El acceso a Google Drive puede revocarse en cualquier momento desde la configuración de seguridad de la cuenta de Google. Para retirar los tokens locales, puedo eliminar la configuración de esa conexión en Rclone.</p>
+      <p>Revocar el permiso no borra los vídeos existentes. Puedo borrar las grabaciones del equipo y de Drive y vaciar la papelera de Drive. También puedo eliminar el estado, los registros y la configuración local.</p>
+      <h2>Visitas a esta web y consultas</h2>
+      <p>Este sitio no utiliza cookies, publicidad, analítica ni sistemas de seguimiento. GitHub Pages, el servicio de alojamiento, registra la dirección IP de las visitas por seguridad, según la <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">documentación de GitHub Pages</a>.</p>
+      <p>El correo de contacto para consultas sobre el acceso a Google figura en la pantalla de consentimiento de la aplicación.</p>
+      <a href="./">← Volver a Tapo Recorder Personal</a>
+    </article>
+  </main>
+  <footer>
+    <span>Tapo Recorder Personal · Uso personal</span>
+    <a href="privacy.html">Política de privacidad</a>
+  </footer>
+</body>
+</html>

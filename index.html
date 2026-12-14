@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Tapo Recorder Personal es un proyecto de uso propio para grabar vídeo sin audio y guardar copias opcionales en Google Drive.">
+  <title>Tapo Recorder Personal · Grabación local de vídeo</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #faf9f4; color: #133831; font: 1.05rem/1.6 system-ui, sans-serif }
+    header, main, footer { width: min(1120px, 89%); margin: auto }
+    header, nav, footer, .brand { display: flex; align-items: center; gap: 1.6rem }
+    header, footer { justify-content: space-between; padding: 1.5rem 0 }
+    header { border-bottom: 1px solid #d5ded6 }
+    footer { border-top: 1px solid #d5ded6; font-size: .9rem; flex-wrap: wrap; gap: .75rem }
+    .brand { gap: .65rem; font-size: 1.2rem; font-weight: 750; letter-spacing: -.04em }
+    .lens { width: 34px; height: 34px; background: #154e40; border-radius: 11px; display: grid; place-items: center }
+    .lens::after { content: ""; border: 3px solid #c9ef9a; border-radius: 50%; width: 12px; height: 12px }
+    a { color: #14624d; text-underline-offset: .22em; font-weight: 600 }
+    header a { text-decoration: none; color: inherit }
+    nav { font-size: .92rem }
+    nav [aria-current], a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .38em }
+    a:focus-visible { outline: 3px solid #bc530d; outline-offset: 5px }
+    h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.045em }
+    h1 { font-size: clamp(2.5rem, 5.3vw, 4.65rem); font-weight: 720; letter-spacing: -.06em }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem) }
+    p, li { color: #405b53 }
+    .label { font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: #266751; margin: 0 0 1.1rem }
+    @media (max-width: 560px) {
+      header { flex-wrap: wrap; gap: 1rem; padding: 1rem 0 }
+      nav { gap: 1rem; font-size: .85rem }
+      .brand { font-size: 1.05rem }
+    }
+    .intro, ol { display: grid; gap: 5%; grid-template-columns: 1fr 1fr; align-items: center }
+    .intro { padding: clamp(3rem, 6vw, 5.5rem) 0 }
+    .intro p:not(.label) { max-width: 46ch; margin: 1.4rem 0 2rem; font-size: 1.12rem }
+    .button { display: inline-block; border-radius: 2rem; background: #144f40; color: white; text-decoration: none; padding: .8rem 1.4rem; font-size: .96rem }
+    .button:hover { background: #22715c }
+    svg { width: 100%; height: auto; border-radius: 1.6rem }
+    ol { list-style: none; grid-template-columns: repeat(3, 1fr); align-items: start; padding: 0; margin: 2rem 0 4rem }
+    li { border-top: 1px solid #bdccc2; padding-top: 1.15rem; font-size: 1rem }
+    h3 { font-size: 1.28rem; color: #133831; margin: .4rem 0 .85rem }
+    h3 span { color: #32735e; font: 600 .85rem monospace; margin-right: .65rem }
+    @media (max-width: 800px) {
+      .intro, ol { grid-template-columns: 1fr; gap: 2rem }
+      .intro { max-width: 560px; margin: auto }
+      ol { margin-bottom: 3rem }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><span class="lens" aria-hidden="true"></span>Tapo Recorder Personal</a>
+    <nav aria-label="Principal">
+      <a href="./" aria-current="page">Inicio</a>
+      <a href="privacy.html">Privacidad</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="label">Proyecto de uso personal</p>
+        <h1>Grabación local.<br>Clips por evento.</h1>
+        <p>Creé Tapo Recorder Personal para grabar el vídeo de mi cámara Tapo sin audio y revisar los momentos de actividad. Esta página explica cómo funciona el grabador y por qué utiliza Google Drive. La aplicación es de uso exclusivamente personal.</p>
+        <a class="button" href="#funcionamiento">Cómo funciona &nbsp; ↓</a>
+      </div>
+      <svg viewBox="0 0 540 400" role="img" aria-label="Ilustración de un paisaje al atardecer con un intervalo de actividad marcado en la línea de tiempo">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#afdace"/><stop offset="1" stop-color="#ffefbb"/>
+          </linearGradient>
+          <path id="pine" d="M0 0l-15 33h7l-16 29h10l-18 33h64L14 62h10L8 33h7Z"/>
+          <pattern id="ticks" width="10" height="16" patternUnits="userSpaceOnUse">
+            <path d="M0 0V16" stroke="#719589" stroke-width="3"/>
+          </pattern>
+        </defs>
+        <path fill="#103a34" d="M0 0H540V400H0Z"/>
+        <path fill="url(#sky)" d="M0 0H540V265H0Z"/>
+        <circle cx="356" cy="127" r="63" fill="#ffb16e"/>
+        <path fill="#87b9a2" d="M0 148L94 99l53 25 43-12 118 63 75-23 89-58 68 23V300H0Z"/>
+        <path fill="#548e7d" d="M0 96Q100 128 157 166T313 195L540 131V310H0Z"/>
+        <path fill="#2b695c" d="M0 257Q145 197 263 216T540 146V330H0Z"/>
+        <g fill="#103a34">
+          <use href="#pine" transform="translate(22 114) scale(1.7)"/>
+          <use href="#pine" transform="translate(83 169)"/>
+          <use href="#pine" transform="translate(124 194) scale(.8)"/>
+          <use href="#pine" transform="translate(430 173) scale(.9)"/>
+          <use href="#pine" transform="translate(476 114) scale(1.5)"/>
+          <use href="#pine" transform="translate(528 76) scale(2)"/>
+          <path d="M0 222Q81 228 179 264T390 247L540 205V340H0Z"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+          <path d="M28 52V28H52M488 28H512V52M28 258V282H52M488 282H512V258"/>
+        </g>
+        <rect x="28" y="338" width="484" height="14" fill="url(#ticks)"/>
+        <rect x="193" y="334" width="140" height="22" rx="6" fill="#c9ef9a"/>
+        <path stroke="white" stroke-width="3" d="M269 321V367"/>
+        <circle cx="269" cy="321" r="5" fill="white"/>
+      </svg>
+    </section>
+    <section id="funcionamiento">
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li><h3><span>01</span>Grabación continua</h3>El grabador se ejecuta de forma local. Recibe el vídeo de la cámara y lo guarda en archivos MP4 de aproximadamente un minuto.</li>
+        <li><h3><span>02</span>Detección de actividad</h3>Cuando la cámara avisa de movimiento o de una persona, el grabador agrupa los avisos cercanos. Por defecto, busca incluir cinco minutos previos y uno posterior si hay vídeo disponible.</li>
+        <li><h3><span>03</span>Google Drive opcional</h3>Con mi autorización, el grabador usa Rclone para guardar los vídeos en mi cuenta de Drive y comprobar cada copia. Si se agota el espacio, puede borrar vídeos antiguos de forma definitiva. <a href="privacy.html#conservacion">Ver cómo se gestiona el espacio</a>.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <span>Tapo Recorder Personal · Uso personal</span>
+    <a href="privacy.html">Política de privacidad</a>
+  </footer>
+</body>
+</html>
